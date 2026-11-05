@@ -54,15 +54,20 @@
 #include <FlexCAN_T4.h>
 #include <SD.h>
 #include <math.h>
+#include <QNEthernet.h>
 
 #define COUNTER_FILE    "counter.txt"
-#define VERSION         "20261020.00"
+#define VERSION         "20261105.00"
 #define VERSION_FILE    "version.txt"
 #define FILE_MSG_MAX    500000
 
 #define CAN_MSG_MAX_LEN 50
 #define CAN_BIT_RATE    500000
 #define BLOCK_SZ        1024
+#define LINE_BUF_SZ     256
+
+/* For ethernet/webserver */
+using namespace qindesign::network;
 
 const int chipSelect = BUILTIN_SDCARD;
 
@@ -87,6 +92,45 @@ uint8_t   eld_src_add;
 uint64_t  sd_avail_sz;
 uint8_t   line_ctr;
 
+/* IPv4 info for webserver */
+IPAddress ip{192, 168, 0, 100};
+IPAddress sn{255, 255, 255, 0};
+IPAddress gw{192, 168, 0, 1};
+
+/* Web server listens of port 80 */
+EthernetServer server(80);
+
+/* Global variables used by SdCardFactory constructs */
+SdCardFactory  cardFactory;
+uint32_t const ERASE_SIZE = 262144L;
+uint32_t       cardSectorCount = 0;
+uint8_t        sectorBuffer[512];
+
+/* Teensys use pin 10 for SS (slave select/chip select). It is defined in
+ * .../teensy/hardware/avr/1.62.0/cores/teensy4/pins_arduino.h
+ */
+const uint8_t SD_CS_PIN = SS;
+
+// Try max SPI clock for an SD. Reduce SPI_CLOCK if errors occur.
+#define SPI_CLOCK SD_SCK_MHZ(25)
+
+/* Teensys use Secure Digital Input Output (SDIO) drivers instead of standard
+ * SPI drivers. SDIO is supposed to be better performant.
+ */
+#define SD_CONFIG SdioConfig(FIFO_SDIO)
+
+enum command {
+    FILES_LIST,
+    SDCARD_FORMAT,
+    XFER_FILE,
+    INVALID_CMD
+};
+
+char c;
+char linebuf[LINE_BUF_SZ];
+int  cnt;
+bool webserver_on = false;
+
 CAN_message_t msg;
 unsigned long elapsed_millis;
 
@@ -99,6 +143,7 @@ const uint32_t allwd_req_pgns[] = {54016, 60928, 65216, 65242, 65244, 65253,
 void
 setup()
 {
+    uint8_t mac[6];
 
     pinMode(LED_BUILTIN, OUTPUT);
     Serial.begin(115200);
@@ -138,6 +183,40 @@ setup()
         Serial.println("ERROR - Failed to write version to version.txt!");
     }
 
+    /* Initialize Ethernet object */
+    if (!Ethernet.begin(ip, sn, gw))
+    {
+        if (Serial) Serial.println("Failed to start Ethernet!\n");
+        return;
+    }
+
+    Ethernet.macAddress(mac);
+    if (Serial)
+    {
+        Serial.printf("MAC = %0xX:%02X:%02X:%02X:%02X:%02X",
+                       mac[0], mac[1], mac[2], mac[3], mac[4], mac[5]);
+        Serial.println("");
+    }
+    
+    /* If ethernet cable is plugged in, let's switch to data transfer mode */
+    if (Ethernet.linkState())
+    {
+        if (Serial)
+        {
+            Serial.println("Ethernet cable connected!");
+        }
+
+        /* Start the web server */
+        server.begin();
+        webserver_on = true;
+
+        if (Serial)
+        {
+            Serial.print("Server is at: ");
+            Serial.println(Ethernet.localIP());
+        }
+    }
+
     /* Initialize both CAN interfaces */
     can1.begin();
     can1.setBaudRate(CAN_BIT_RATE);
@@ -171,6 +250,37 @@ loop()
 {
     bool msg_read;
 
+    if (webserver_on)
+    {
+        digitalWrite(LED_BUILTIN, HIGH);
+
+        /* See if there is new client connection */
+        EthernetClient client = server.available();
+        if (client)
+        {
+            if (Serial) Serial.println("New web client ...");
+            procHTTPReq(client);
+    
+            delay(5);
+            client.stop();
+            Serial.println("Client disconnected ...");
+        }
+
+        delay(500);
+        digitalWrite(LED_BUILTIN, LOW);
+        delay(500);
+
+        /* Return; loop() will be called again, until ethernet cable is 
+         * disconnected.
+         */
+        return;
+    }
+
+    if (Serial)
+    {
+        Serial.println("Normal ELDSentry operation ...");
+    }
+
     if (msg_ctr >= FILE_MSG_MAX)
     {
         dataFile.flush();
@@ -192,8 +302,11 @@ loop()
         }
         else
         {
-            Serial.print("Insufficient available space: ");
-            Serial.println(sd_avail_sz);
+            if (Serial)
+            {
+                Serial.print("Insufficient available space: ");
+                Serial.println(sd_avail_sz);
+            }
             blinkComplete();
         }
 
@@ -203,12 +316,18 @@ loop()
             /* Increment file counter number */
             if (incCounterFile())
             {
-                Serial.print("File num: ");
-                Serial.println(getCounterFileVal());
+                if (Serial)
+                {
+                    Serial.print("File num: ");
+                    Serial.println(getCounterFileVal());
+                }
             }
             else
             {
-                Serial.println("ERROR - incCounterFile(): failed!");
+                if (Serial)
+                {
+                    Serial.println("ERROR - incCounterFile(): failed!");
+                }
                 blinkComplete();
             }
         
@@ -232,11 +351,18 @@ loop()
             }
         }
 
-        Serial.print("dat_file: ");
-        Serial.println(dat_file);
+        if (Serial) 
+        {
+            Serial.print("dat_file: ");
+            Serial.println(dat_file);
+        }
+
         dataFile =  SD.open(dat_file, FILE_WRITE_BEGIN);
     
-        Serial.println("Opened data file ...");
+        if (Serial) 
+        {
+            Serial.println("Opened data file ...");
+        }
     }
 
     while (true)
@@ -760,4 +886,402 @@ isAllowedReqPGN(const uint8_t * msgbuf_ptr)
     }
 
     return false;
+}
+
+
+void
+procHTTPReq(EthernetClient & client)
+{
+    bool blank_line = true;
+    int  cnt = 0;
+    char fnbuf[24];
+    int  rv;
+
+    enum command cmd = command::INVALID_CMD;
+
+    /* Initialize buffer used to store HTTP request lines from client */
+    memset(linebuf, '\0', sizeof(linebuf));
+
+    while (client.connected())
+    {
+        if (client.available())
+        {
+            c = client.read();
+            if (cnt <= LINE_BUF_SZ)
+            {
+                linebuf[cnt] = c;
+                cnt++;
+
+                if (c == '\n')
+                {
+                    /* Check and see if line has "GET ...", If so, extract 
+                     * the " /..." part 
+                     */
+                    if (strstr(linebuf, "GET ") != NULL)
+                    {
+                        cmd = getCommand((const char *) linebuf);
+
+                        if (cmd == command::XFER_FILE)
+                        {
+                            /* Get the name of the file being requested */
+                            rv = getFileName((const char *) linebuf, 
+                                             fnbuf, 
+                                             sizeof(fnbuf));
+
+                            if (rv != 0)
+                            {
+                                cmd = command::INVALID_CMD;
+                                continue;
+                            }
+                        }
+                    }
+
+                    /* Print contents of buffer */
+                    if (Serial) Serial.print((char *) linebuf);
+
+                    if (cnt == 0)
+                    {
+                        break;
+                    }
+
+                    /* Re-initialize buffer and counter */
+                    memset(linebuf, '\0', sizeof(linebuf));
+                    cnt = 0;
+                    continue;
+                }
+                else
+                {
+                    continue;
+                }
+            }
+            else
+            {
+                if (Serial)
+                {
+                    Serial.print("ERROR - Input line larger than ");
+                    Serial.println(LINE_BUF_SZ);
+                }
+
+                break;
+            }
+        }
+
+        /* Send results of the request to client */
+        if (c == '\n' && blank_line)
+        {
+            if (cmd == command::FILES_LIST)
+            {
+                sendHTTPHeader(client);
+                sendHTMLHeader(client);
+                filesList(client);
+                sendHTMLFooter(client);
+                break;
+            }
+            else if (cmd == command::SDCARD_FORMAT)
+            {
+                rv = formatCard();
+                sendHTTPHeader(client);
+                sendHTMLHeader(client);
+                if (rv == 0)
+                {
+                    /* Success */
+                    client.println("SUCCESS - microSD card formatted!");
+                }
+                else
+                {
+                    /* Format failed */
+                    client.println("ERROR - microSD card format FAILED!");
+                }
+
+                sendHTMLFooter(client);
+                break;
+            }
+            else if (cmd == command::XFER_FILE)
+            {
+                if (strlen(fnbuf) > 0)
+                {
+                    if (Serial)
+                    {
+                        Serial.print("Requested file: ");
+                        Serial.println(fnbuf);
+                    }
+
+                    rv = sendFile(client, fnbuf);
+                    break;
+                }
+            }
+            else
+            {
+                sendHTTPHeader(client);
+                sendHTMLHeader(client);
+                client.println("ERROR - Invalid request!");
+                sendHTMLFooter(client);
+                break;
+            }
+        }
+
+        if (c == '\n')
+        {
+            blank_line = true;
+        }
+        else if (c != '\r')
+        {
+            blank_line = false;
+        }
+    }
+}
+
+
+enum command
+getCommand(const char * s)
+{
+    enum command rv;
+
+    if (strstr(s, " /files-list ") != NULL)
+    {
+        rv = command::FILES_LIST;
+    }
+    else if (strstr(s, " /sdcard-format ") != NULL)
+    {
+        rv = command::SDCARD_FORMAT;
+    }
+    else
+    {
+        if ((strstr(s, " /candump-") != NULL) && 
+            (strstr(s, ".log") != NULL))
+        {
+            rv = command::XFER_FILE;
+        }
+        else if (strstr(s, " /counter.txt") != NULL)
+        {
+            rv = command::XFER_FILE;
+        }
+        else if (strstr(s, " /version.txt") != NULL)
+        {
+            rv = command::XFER_FILE;
+        }
+        else
+            rv = command::INVALID_CMD;
+    }
+
+    return rv;
+}
+
+
+int
+getFileName(const char * linebuf, char * fnbuf, int fnb_sz)
+{
+    char * ptr;
+
+    /* Get pointer to "/" in linebuf */
+    ptr = strchr(linebuf, '/');
+    if (ptr == NULL)
+        return 1;
+
+
+    /* Increment ptr to point to character after the "/" */
+    ptr++;
+
+    /* Initialize buffer used to store requested filename*/
+    memset(fnbuf, '\0', fnb_sz);
+
+    /* Get the requested file name and store it */
+    for (int i = 0; i < fnb_sz; i++)
+    {
+        if (ptr == NULL)
+            break;
+
+        if (*ptr == ' ')
+            break;
+
+        fnbuf[i] = *ptr;
+        ptr++;
+    }
+
+    /* Null terminate buffer as good practice */
+    fnbuf[fnb_sz - 1] = '\0';
+
+    return 0;
+}
+
+
+void
+sendHTTPHeader(EthernetClient & client)
+{
+    client.println("HTTP/1.1 200 OK");
+    client.println("Content-Type: text/html");
+    client.println("");
+}
+
+
+void
+sendHTMLHeader(EthernetClient & client)
+{
+    client.println("<!DOCTYPE html>");
+    client.println("<html>");
+}
+
+void
+sendHTMLFooter(EthernetClient & client)
+{
+    client.println("</html>");
+}
+
+
+int 
+sendFile(EthernetClient & client, const char * fnbuf)
+{
+    char buf[512];
+    int  nread;
+    int  nwritten;
+
+    /* Content-Type: application/octet-stream
+     * Content-Disposition: attachment; filename='files-list.csv'
+     */
+    client.println("HTTP/1.1 200 OK");
+    client.println("Content-Type: application/octet-stream");
+    client.print("Content-Disposition: attachment; filename='");
+    client.print(fnbuf);
+    client.println("'");
+    client.println("");
+
+    File dataFile = SD.open(fnbuf);
+    if (dataFile)
+    {
+        while(dataFile.available())
+        {
+            nread = dataFile.read(buf, sizeof(buf));
+            if (nread == -1)
+            {
+                break;
+            }
+
+            if (Serial)
+            {
+                Serial.print("read: ");
+                Serial.println(nread);
+            }
+
+            nwritten = client.writeFully(buf, nread);
+
+            if (Serial)
+            {
+                Serial.print("written: ");
+                Serial.println(nwritten);
+            }
+        }
+
+        dataFile.close();
+    }
+    
+    return 0;
+}
+
+
+void
+filesList(EthernetClient & client)
+{
+    File root;
+    File entry;
+
+    root = SD.open("/");
+
+    while (true)
+    {
+        entry = root.openNextFile();
+        if (! entry)
+        {
+            break;
+        }
+
+        if (! entry.isDirectory())
+        {
+            client.print(entry.name());
+            client.print(",");
+            client.println(entry.size());
+        }
+    }
+}
+
+
+int
+formatCard() 
+{
+    uint32_t firstBlock = 0;
+    uint32_t lastBlock;
+    uint16_t n = 0;
+    int      rv = 1;
+
+    // Pointer to generic SD card.
+    SdCard * m_card = nullptr;
+
+    ExFatFormatter exFatFormatter;
+    FatFormatter fatFormatter;
+
+    // Select and initialize proper card driver.
+    m_card = cardFactory.newCard(SD_CONFIG);
+    if (!m_card || m_card->errorCode())
+    {
+        if (Serial) Serial.println("card init failed.");
+        return rv;
+    }
+
+    cardSectorCount = m_card->sectorCount();
+    if (!cardSectorCount)
+    {
+        if (Serial) Serial.println("Get sector count failed.");
+        return rv;
+    }
+
+    /* The example code "SdFormatter" erased the SD card before formatting.
+     * Not sure of the reason for that. Hence, blindly repeating the same
+     * steps here.
+     */
+    if (Serial) Serial.println("Erasing SD card ...\n");
+
+    do {
+      lastBlock = firstBlock + ERASE_SIZE - 1;
+      if (lastBlock >= cardSectorCount) {
+        lastBlock = cardSectorCount - 1;
+      }
+      if (!m_card->erase(firstBlock, lastBlock)) {
+        if (Serial) Serial.println("erase failed");
+      }
+  
+      if (Serial) Serial.print(".");
+  
+      if ((n++)%64 == 63) {
+        if (Serial) Serial.println("");
+      }
+      firstBlock += ERASE_SIZE;
+    } while (firstBlock < cardSectorCount);
+
+    if (Serial) Serial.println("");
+
+    /* Read sector 0. Not sure if this is to test if card still readable? */
+    if (!m_card->readSector(0, sectorBuffer))
+    {
+        if (Serial) Serial.println("readBlock error!");
+    }
+
+    if (Serial) Serial.println("Formatting SD card ...");
+
+    /* Format exFAT if larger than 32GB */
+    bool rtn = cardSectorCount > 67108864 ?
+    exFatFormatter.format(m_card, sectorBuffer, &Serial) :
+    fatFormatter.format(m_card, sectorBuffer, &Serial);
+    if (rtn)
+    {
+        rv = 0;
+    }
+    else
+    {
+        if (Serial)
+        {
+            Serial.print("SD errorCode: ");
+            Serial.println(m_card->errorCode());
+        }
+    }
+
+    return rv;
 }

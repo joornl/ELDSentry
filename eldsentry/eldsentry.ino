@@ -66,6 +66,8 @@
 #define BLOCK_SZ        1024
 #define LINE_BUF_SZ     256
 
+#define LED_PIN         9
+
 /* For ethernet/webserver */
 using namespace qindesign::network;
 
@@ -145,7 +147,7 @@ setup()
 {
     uint8_t mac[6];
 
-    pinMode(LED_BUILTIN, OUTPUT);
+    pinMode(LED_PIN, OUTPUT);
     Serial.begin(115200);
     //while (!Serial);               // Wait for serial terminal
 
@@ -252,7 +254,7 @@ loop()
 
     if (webserver_on)
     {
-        digitalWrite(LED_BUILTIN, HIGH);
+        digitalWrite(LED_PIN, HIGH);
 
         /* See if there is new client connection */
         EthernetClient client = server.available();
@@ -267,7 +269,7 @@ loop()
         }
 
         delay(500);
-        digitalWrite(LED_BUILTIN, LOW);
+        digitalWrite(LED_PIN, LOW);
         delay(500);
 
         /* Return; loop() will be called again, until ethernet cable is 
@@ -373,7 +375,7 @@ loop()
         if (can1.read(msg))
         {
             /* Turn LED ON */
-            digitalWrite(LED_BUILTIN, HIGH);
+            digitalWrite(LED_PIN, HIGH);
 
             /* Write messages block to file if reached limit (1024 / 50 = 20 messages) */
             if (line_ctr > (int) (BLOCK_SZ / CAN_MSG_MAX_LEN))
@@ -412,7 +414,7 @@ loop()
             msg_read = true;
 
             /* Turn LED OFF */
-            digitalWrite(LED_BUILTIN, LOW);
+            digitalWrite(LED_PIN, LOW);
         }
 
         if (can2.read(msg))
@@ -643,9 +645,9 @@ blinkComplete()
         delay(1000);
         for (int i = 0; i < 3; i++)
         {
-            digitalWrite(LED_BUILTIN, HIGH);
+            digitalWrite(LED_PIN, HIGH);
             delay(250);
-            digitalWrite(LED_BUILTIN, LOW);
+            digitalWrite(LED_PIN, LOW);
             delay(250);
         }
     }

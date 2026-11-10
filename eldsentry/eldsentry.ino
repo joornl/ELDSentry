@@ -56,10 +56,12 @@
 #include <math.h>
 #include <QNEthernet.h>
 
-#define COUNTER_FILE    "counter.txt"
-#define VERSION         "20261105.00"
-#define VERSION_FILE    "version.txt"
+#define VERSION         "20261110.00"
 #define FILE_MSG_MAX    500000
+
+#define COUNTER_FILE    "counter.txt"
+#define VERSION_FILE    "version.txt"
+#define BLOCKED_FILE    "blocked.log"
 
 #define CAN_MSG_MAX_LEN 50
 #define CAN_BIT_RATE    500000
@@ -79,6 +81,7 @@ Sd2Card   card;
 File      dataFile;
 File      cntFile;
 File      verFile;
+File      blogFile;
 
 uint32_t  msg_ctr;
 uint32_t  fnum;
@@ -199,6 +202,9 @@ setup()
                        mac[0], mac[1], mac[2], mac[3], mac[4], mac[5]);
         Serial.println("");
     }
+
+    /* Sleep 3 seconds to allow ethernet interface to come up */
+    delay(3000);
     
     /* If ethernet cable is plugged in, let's switch to data transfer mode */
     if (Ethernet.linkState())
@@ -234,7 +240,7 @@ setup()
     /* Initalize line buffer */
     memset(line, '\0', sizeof(line));
 
-    Serial.println("Initialized buffers ...");
+    if (Serial) Serial.println("Initialized buffers ...");
 
     /* Initialize counters */
     msg_ctr  = 0;
@@ -242,9 +248,6 @@ setup()
 
     /* Initialize ELD source address to the Null Address 254 (0xFE) */
     eld_src_add = 254;
-
-    /* Sleep 1 second before starting */
-    delay(1000);
 }
 
 void 
@@ -309,6 +312,7 @@ loop()
                 Serial.print("Insufficient available space: ");
                 Serial.println(sd_avail_sz);
             }
+
             blinkComplete();
         }
 
@@ -330,6 +334,7 @@ loop()
                 {
                     Serial.println("ERROR - incCounterFile(): failed!");
                 }
+
                 blinkComplete();
             }
         
@@ -475,7 +480,7 @@ loop()
                 {
                     memset(line, '\0', sizeof(line));
                     snprintf((char *) line, CAN_MSG_MAX_LEN, 
-                             "%08lX#%02X%02X%02X%02X%02X%02X%02X%02X DROPPED!\r\n",
+                             "%08lX#%02X%02X%02X%02X%02X%02X%02X%02X BLOCKED!\r\n",
                              msg.id,
                              msg.buf[0],
                              msg.buf[1],
@@ -485,7 +490,10 @@ loop()
                              msg.buf[5],
                              msg.buf[6],
                              msg.buf[7]);
-                    Serial.println((char *) line);
+                    if (Serial) Serial.println((char *) line);
+
+                    /* Log the blocked message */
+                    logBlockedMsg(linebuf, strlen(linebuf));
                 }
             }
         }
@@ -639,6 +647,7 @@ blinkComplete()
      *  2. Turn ON for 1 second
      *  3. Turn OFF for 1 second
      *  4. Then, blink rapidy 3 times 
+     *  5. Go to step #1
      */
     while (true)
     {
@@ -1142,9 +1151,9 @@ sendFile(EthernetClient & client, const char * fnbuf)
      */
     client.println("HTTP/1.1 200 OK");
     client.println("Content-Type: application/octet-stream");
-    client.print("Content-Disposition: attachment; filename='");
+    client.print("Content-Disposition: attachment; filename=");
     client.print(fnbuf);
-    client.println("'");
+    client.println("");
     client.println("");
 
     File dataFile = SD.open(fnbuf);
@@ -1198,9 +1207,14 @@ filesList(EthernetClient & client)
 
         if (! entry.isDirectory())
         {
+            client.print("<a href=\"/");
             client.print(entry.name());
+            client.print("\">");
+            client.print(entry.name());
+            client.print("</a> ");
             client.print(",");
-            client.println(entry.size());
+            client.print(entry.size());
+            client.println("<br>");
         }
     }
 }
@@ -1286,4 +1300,32 @@ formatCard()
     }
 
     return rv;
+}
+
+void
+logBlockedMsg(const char * linebuf, int lb_sz)
+{
+    int size;
+
+    blogFile = SD.open(BLOCKED_FILE, FILE_WRITE);
+
+    if (blogFile)
+    {
+        /* Get size of file */
+        size = blogFile.size();
+
+        if (size > 10240)
+        {
+            /* Close and reopen with truncate */
+            blogFile.close();
+            blogFile = SD.open(BLOCKED_FILE, FILE_WRITE_BEGIN);
+            if (! blogFile)
+            {
+                if (Serial) Serial.println("ERROR - Failed to open BLOCKED log file!");
+            }
+        }
+
+        blogFile.write(linebuf, lb_sz);
+        blogFile.flush();
+    }
 }

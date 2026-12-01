@@ -27,13 +27,13 @@
      inkscape:pagecheckerboard="0"
      inkscape:document-units="mm"
      showgrid="true"
-     inkscape:zoom="0.81457339"
-     inkscape:cx="740.87861"
-     inkscape:cy="651.26114"
-     inkscape:window-width="1530"
-     inkscape:window-height="836"
-     inkscape:window-x="0"
-     inkscape:window-y="0"
+     inkscape:zoom="1.1519807"
+     inkscape:cx="489.15749"
+     inkscape:cy="585.51326"
+     inkscape:window-width="1850"
+     inkscape:window-height="1016"
+     inkscape:window-x="70"
+     inkscape:window-y="27"
      inkscape:window-maximized="1"
      inkscape:current-layer="layer1"
      inkscape:snap-global="true"
@@ -49,7 +49,8 @@
      inkscape:snap-smooth-nodes="true"
      inkscape:bbox-paths="false"
      inkscape:snap-bbox-edge-midpoints="false"
-     inkscape:snap-page="false">
+     inkscape:snap-page="false"
+     objecttolerance="1">
     <inkscape:grid
        type="xygrid"
        id="grid139018" />
@@ -1446,309 +1447,296 @@
        style="fill:none;stroke:#ff0000;stroke-width:0.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
        d="m 140.42511,121.83479 v 6.59683 h -22.92157 l 0.17908,-0.002"
        id="path35390" />
-    <g
-       id="g88297"
-       transform="translate(0,31.220847)">
-      <rect
-         style="fill:none;stroke:#0000a1;stroke-width:0.5;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
-         id="rect30413-6"
-         width="58.449863"
-         height="23.597399"
-         x="135.92593"
-         y="169.46935" />
-      <text
-         xml:space="preserve"
-         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:2.11667px;line-height:1.25;font-family:sans-serif;-inkscape-font-specification:'sans-serif, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;stroke-width:0.264583"
+    <rect
+       style="fill:none;stroke:#0000a1;stroke-width:0.5;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+       id="rect30413-6"
+       width="58.449863"
+       height="23.597399"
+       x="135.92593"
+       y="200.69019" />
+    <text
+       xml:space="preserve"
+       style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:2.11667px;line-height:1.25;font-family:sans-serif;-inkscape-font-specification:'sans-serif, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;stroke-width:0.264583"
+       x="163.24239"
+       y="204.45183"
+       id="text185476-4"><tspan
+         sodipodi:role="line"
+         id="tspan185474-1"
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:2.11667px;font-family:sans-serif;-inkscape-font-specification:'sans-serif, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;stroke-width:0.264583"
          x="163.24239"
-         y="173.23099"
-         id="text185476-4"><tspan
-           sodipodi:role="line"
-           id="tspan185474-1"
-           style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:2.11667px;font-family:sans-serif;-inkscape-font-specification:'sans-serif, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;stroke-width:0.264583"
-           x="163.24239"
-           y="173.23099">12V</tspan></text>
-      <text
-         xml:space="preserve"
-         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:2.11667px;line-height:1.25;font-family:sans-serif;-inkscape-font-specification:'sans-serif, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;stroke-width:0.264583"
+         y="204.45183">12V</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:2.11667px;line-height:1.25;font-family:sans-serif;-inkscape-font-specification:'sans-serif, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;stroke-width:0.264583"
+       x="169.52921"
+       y="204.46375"
+       id="text194208-2"><tspan
+         sodipodi:role="line"
+         id="tspan194206-6"
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:2.11667px;font-family:sans-serif;-inkscape-font-specification:'sans-serif, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;stroke-width:0.264583"
          x="169.52921"
-         y="173.2429"
-         id="text194208-2"><tspan
-           sodipodi:role="line"
-           id="tspan194206-6"
-           style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:2.11667px;font-family:sans-serif;-inkscape-font-specification:'sans-serif, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;stroke-width:0.264583"
-           x="169.52921"
-           y="173.2429">GND</tspan></text>
-      <text
-         xml:space="preserve"
-         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:2.11667px;line-height:1.25;font-family:sans-serif;-inkscape-font-specification:'sans-serif, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;stroke-width:0.264583"
+         y="204.46375">GND</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:2.11667px;line-height:1.25;font-family:sans-serif;-inkscape-font-specification:'sans-serif, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;stroke-width:0.264583"
+       x="152.24835"
+       y="203.89333"
+       id="text199536-1"><tspan
+         sodipodi:role="line"
+         id="tspan213819-4"
          x="152.24835"
-         y="172.67249"
-         id="text199536-1"><tspan
-           sodipodi:role="line"
-           id="tspan213819-4"
-           x="152.24835"
-           y="172.67249">CAN</tspan><tspan
-           sodipodi:role="line"
-           id="tspan213821-6"
-           x="152.24835"
-           y="175.31833"> HI</tspan></text>
-      <text
-         xml:space="preserve"
-         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:2.11667px;line-height:1.25;font-family:sans-serif;-inkscape-font-specification:'sans-serif, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;stroke-width:0.264583"
+         y="203.89333">CAN</tspan><tspan
+         sodipodi:role="line"
+         id="tspan213821-6"
+         x="152.24835"
+         y="206.53917"> HI</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:2.11667px;line-height:1.25;font-family:sans-serif;-inkscape-font-specification:'sans-serif, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;stroke-width:0.264583"
+       x="157.41147"
+       y="203.66553"
+       id="text207303-9"><tspan
+         sodipodi:role="line"
+         id="tspan213797-4"
          x="157.41147"
-         y="172.44469"
-         id="text207303-9"><tspan
-           sodipodi:role="line"
-           id="tspan213797-4"
-           x="157.41147"
-           y="172.44469">CAN</tspan><tspan
-           sodipodi:role="line"
-           id="tspan213799-2"
-           x="157.41147"
-           y="175.09053"> LO</tspan></text>
-      <path
-         style="fill:none;stroke:#000000;stroke-width:0.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
-         d="m 142.71406,167.56993 0.0174,1.89941"
-         id="path13485-7-2-4-0-6-2-9-9-0-1-0" />
-      <path
-         style="fill:none;stroke:#000000;stroke-width:0.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
-         d="m 165.80594,167.56993 0.0174,1.89941"
-         id="path13485-7-2-4-0-6-2-9-9-0-1-0-2" />
-      <path
-         style="fill:none;stroke:#000000;stroke-width:0.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
-         d="m 171.75371,167.56993 0.0174,1.89941"
-         id="path13485-7-2-4-0-6-2-9-9-0-1-0-2-3" />
-      <path
-         style="fill:none;stroke:#000000;stroke-width:0.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
-         d="m 177.50477,167.56993 0.0174,1.89941"
-         id="path13485-7-2-4-0-6-2-9-9-0-1-0-2-5" />
-      <path
-         style="fill:none;stroke:#000000;stroke-width:0.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
-         d="m 159.96268,167.56993 0.0174,1.89941"
-         id="path13485-7-2-4-0-6-2-9-9-0-1-0-2-1" />
-      <path
-         style="fill:none;stroke:#000000;stroke-width:0.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
-         d="m 182.50529,167.56993 0.0174,1.89941"
-         id="path13485-7-2-4-0-6-2-9-9-0-1-0-2-7" />
-      <path
-         style="fill:none;stroke:#000000;stroke-width:0.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
-         d="m 187.13781,167.44102 0.0174,1.89941"
-         id="path13485-7-2-4-0-6-2-9-9-0-1-0-2-43" />
-      <path
-         style="fill:none;stroke:#000000;stroke-width:0.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
-         d="m 154.55117,167.56993 0.0174,1.89941"
-         id="path13485-7-2-4-0-6-2-9-9-0-1-0-2-4" />
-      <path
-         style="fill:none;stroke:#000000;stroke-width:0.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
-         d="m 147.8805,167.56993 0.0174,1.89941"
-         id="path13485-7-2-4-0-6-2-9-9-0-1-0-2-9" />
-      <path
-         style="fill:none;stroke:#000000;stroke-width:0.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
-         d="m 142.08155,193.19565 0.0174,1.89941"
-         id="path13485-7-2-4-0-6-2-9-9-0-1-0-28" />
-      <path
-         style="fill:none;stroke:#000000;stroke-width:0.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
-         d="m 165.17343,193.19565 0.0174,1.89941"
-         id="path13485-7-2-4-0-6-2-9-9-0-1-0-2-8" />
-      <path
-         style="fill:none;stroke:#000000;stroke-width:0.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
-         d="m 171.1212,193.19565 0.0174,1.89941"
-         id="path13485-7-2-4-0-6-2-9-9-0-1-0-2-3-9" />
-      <path
-         style="fill:none;stroke:#000000;stroke-width:0.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
-         d="m 176.87226,193.19565 0.0174,1.89941"
-         id="path13485-7-2-4-0-6-2-9-9-0-1-0-2-5-2" />
-      <path
-         style="fill:none;stroke:#000000;stroke-width:0.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
-         d="m 159.33017,193.19565 0.0174,1.89941"
-         id="path13485-7-2-4-0-6-2-9-9-0-1-0-2-1-8" />
-      <path
-         style="fill:none;stroke:#000000;stroke-width:0.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
-         d="m 181.87278,193.19565 0.0174,1.89941"
-         id="path13485-7-2-4-0-6-2-9-9-0-1-0-2-7-8" />
-      <path
-         style="fill:none;stroke:#000000;stroke-width:0.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
-         d="m 186.5053,193.06674 0.0174,1.89941"
-         id="path13485-7-2-4-0-6-2-9-9-0-1-0-2-43-8" />
-      <path
-         style="fill:none;stroke:#000000;stroke-width:0.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
-         d="m 153.91866,193.19565 0.0174,1.89941"
-         id="path13485-7-2-4-0-6-2-9-9-0-1-0-2-4-6" />
-      <path
-         style="fill:none;stroke:#000000;stroke-width:0.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
-         d="m 147.24799,193.19565 0.0174,1.89941"
-         id="path13485-7-2-4-0-6-2-9-9-0-1-0-2-9-8" />
-      <text
-         xml:space="preserve"
-         style="font-size:3.52777px;line-height:1.25;font-family:sans-serif;stroke-width:0.264583"
-         x="144.80141"
-         y="181.6382"
-         id="text44440"><tspan
-           sodipodi:role="line"
-           style="stroke-width:0.264583"
-           x="144.80141"
-           y="181.6382"
-           id="tspan88447">J1939 Female 9-pin to </tspan><tspan
-           sodipodi:role="line"
-           style="stroke-width:0.264583"
-           x="144.80141"
-           y="186.04791"
-           id="tspan68819">Open Pigtail Cable</tspan></text>
-    </g>
-    <g
-       id="g79578"
-       transform="translate(35.631393,-164.90134)">
-      <rect
-         style="fill:none;stroke:#0000a1;stroke-width:0.5;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
-         id="rect30413-6-2"
-         width="58.449863"
-         height="23.597399"
-         x="41.713673"
-         y="224.737" />
-      <text
-         xml:space="preserve"
-         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:2.11667px;line-height:1.25;font-family:sans-serif;-inkscape-font-specification:'sans-serif, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;stroke-width:0.264583"
-         x="69.030121"
-         y="246.49007"
-         id="text185476-4-5"><tspan
-           sodipodi:role="line"
-           id="tspan185474-1-8"
-           style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:2.11667px;font-family:sans-serif;-inkscape-font-specification:'sans-serif, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;stroke-width:0.264583"
-           x="69.030121"
-           y="246.49007">12V</tspan></text>
-      <text
-         xml:space="preserve"
-         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:2.11667px;line-height:1.25;font-family:sans-serif;-inkscape-font-specification:'sans-serif, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;stroke-width:0.264583"
-         x="74.787773"
-         y="246.50198"
-         id="text194208-2-6"><tspan
-           sodipodi:role="line"
-           id="tspan194206-6-2"
-           style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:2.11667px;font-family:sans-serif;-inkscape-font-specification:'sans-serif, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;stroke-width:0.264583"
-           x="74.787773"
-           y="246.50198">GND</tspan></text>
-      <text
-         xml:space="preserve"
-         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:2.11667px;line-height:1.25;font-family:sans-serif;-inkscape-font-specification:'sans-serif, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;stroke-width:0.264583"
-         x="58.036091"
-         y="244.34409"
-         id="text199536-1-8"><tspan
-           sodipodi:role="line"
-           id="tspan213819-4-4"
-           x="58.036091"
-           y="244.34409">CAN</tspan><tspan
-           sodipodi:role="line"
-           id="tspan213821-6-7"
-           x="58.036091"
-           y="246.98993"> HI</tspan></text>
-      <text
-         xml:space="preserve"
-         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:2.11667px;line-height:1.25;font-family:sans-serif;-inkscape-font-specification:'sans-serif, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;stroke-width:0.264583"
-         x="63.199207"
-         y="244.36256"
-         id="text207303-9-2"><tspan
-           sodipodi:role="line"
-           id="tspan213797-4-4"
-           x="63.199207"
-           y="244.36256">CAN</tspan><tspan
-           sodipodi:role="line"
-           id="tspan213799-2-0"
-           x="63.199207"
-           y="247.00841"> LO</tspan></text>
-      <path
-         style="fill:none;stroke:#000000;stroke-width:0.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
-         d="m 48.501797,222.83759 0.0174,1.89941"
-         id="path13485-7-2-4-0-6-2-9-9-0-1-0-6" />
-      <path
-         style="fill:none;stroke:#000000;stroke-width:0.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
-         d="m 71.593677,222.83759 0.0174,1.89941"
-         id="path13485-7-2-4-0-6-2-9-9-0-1-0-2-2" />
-      <path
-         style="fill:none;stroke:#000000;stroke-width:0.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
-         d="m 77.541447,222.83759 0.0174,1.89941"
-         id="path13485-7-2-4-0-6-2-9-9-0-1-0-2-3-99" />
-      <path
-         style="fill:none;stroke:#000000;stroke-width:0.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
-         d="m 83.292507,222.83759 0.0174,1.89941"
-         id="path13485-7-2-4-0-6-2-9-9-0-1-0-2-5-0" />
-      <path
-         style="fill:none;stroke:#000000;stroke-width:0.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
-         d="m 65.750417,222.83759 0.0174,1.89941"
-         id="path13485-7-2-4-0-6-2-9-9-0-1-0-2-1-81" />
-      <path
-         style="fill:none;stroke:#000000;stroke-width:0.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
-         d="m 88.293027,222.83759 0.0174,1.89941"
-         id="path13485-7-2-4-0-6-2-9-9-0-1-0-2-7-3" />
-      <path
-         style="fill:none;stroke:#000000;stroke-width:0.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
-         d="m 92.925547,222.70868 0.0174,1.89941"
-         id="path13485-7-2-4-0-6-2-9-9-0-1-0-2-43-1" />
-      <path
-         style="fill:none;stroke:#000000;stroke-width:0.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
-         d="m 60.338907,222.83759 0.0174,1.89941"
-         id="path13485-7-2-4-0-6-2-9-9-0-1-0-2-4-1" />
-      <path
-         style="fill:none;stroke:#000000;stroke-width:0.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
-         d="m 53.668237,222.83759 0.0174,1.89941"
-         id="path13485-7-2-4-0-6-2-9-9-0-1-0-2-9-0" />
-      <path
-         style="fill:none;stroke:#000000;stroke-width:0.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
-         d="m 47.869287,248.46331 0.0174,1.89941"
-         id="path13485-7-2-4-0-6-2-9-9-0-1-0-28-3" />
-      <path
-         style="fill:none;stroke:#000000;stroke-width:0.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
-         d="m 70.961167,248.46331 0.0174,1.89941"
-         id="path13485-7-2-4-0-6-2-9-9-0-1-0-2-8-4" />
-      <path
-         style="fill:none;stroke:#000000;stroke-width:0.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
-         d="m 76.908937,248.46331 0.0174,1.89941"
-         id="path13485-7-2-4-0-6-2-9-9-0-1-0-2-3-9-0" />
-      <path
-         style="fill:none;stroke:#000000;stroke-width:0.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
-         d="m 82.659997,248.46331 0.0174,1.89941"
-         id="path13485-7-2-4-0-6-2-9-9-0-1-0-2-5-2-3" />
-      <path
-         style="fill:none;stroke:#000000;stroke-width:0.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
-         d="m 65.117907,248.46331 0.0174,1.89941"
-         id="path13485-7-2-4-0-6-2-9-9-0-1-0-2-1-8-9" />
-      <path
-         style="fill:none;stroke:#000000;stroke-width:0.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
-         d="m 87.660517,248.46331 0.0174,1.89941"
-         id="path13485-7-2-4-0-6-2-9-9-0-1-0-2-7-8-1" />
-      <path
-         style="fill:none;stroke:#000000;stroke-width:0.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
-         d="m 92.293037,248.3344 0.0174,1.89941"
-         id="path13485-7-2-4-0-6-2-9-9-0-1-0-2-43-8-9" />
-      <path
-         style="fill:none;stroke:#000000;stroke-width:0.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
-         d="m 59.706397,248.46331 0.0174,1.89941"
-         id="path13485-7-2-4-0-6-2-9-9-0-1-0-2-4-6-6" />
-      <path
-         style="fill:none;stroke:#000000;stroke-width:0.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
-         d="m 53.035727,248.46331 0.0174,1.89941"
-         id="path13485-7-2-4-0-6-2-9-9-0-1-0-2-9-8-9" />
-      <text
-         xml:space="preserve"
-         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:3.52778px;line-height:1.25;font-family:sans-serif;-inkscape-font-specification:'sans-serif, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;stroke-width:0.264583"
-         x="46.885006"
-         y="231.61426"
-         id="text44440-3"><tspan
-           sodipodi:role="line"
-           style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:3.52778px;font-family:sans-serif;-inkscape-font-specification:'sans-serif, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;stroke-width:0.264583"
-           x="46.885006"
-           y="231.61426"
-           id="tspan8959">J1939 9-Pin Pass Through </tspan><tspan
-           sodipodi:role="line"
-           style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:3.52778px;font-family:sans-serif;-inkscape-font-specification:'sans-serif, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;stroke-width:0.264583"
-           x="46.885006"
-           y="236.02399"
-           id="tspan53653">Male/Female to Open Pigtail </tspan><tspan
-           sodipodi:role="line"
-           style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:3.52778px;font-family:sans-serif;-inkscape-font-specification:'sans-serif, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;stroke-width:0.264583"
-           x="46.885006"
-           y="240.4337"
-           id="tspan59683">Cable</tspan></text>
-    </g>
+         y="203.66553">CAN</tspan><tspan
+         sodipodi:role="line"
+         id="tspan213799-2"
+         x="157.41147"
+         y="206.31137"> LO</tspan></text>
+    <path
+       style="fill:none;stroke:#000000;stroke-width:0.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+       d="m 142.71406,198.79078 0.0174,1.89941"
+       id="path13485-7-2-4-0-6-2-9-9-0-1-0" />
+    <path
+       style="fill:none;stroke:#000000;stroke-width:0.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+       d="m 165.80594,198.79078 0.0174,1.89941"
+       id="path13485-7-2-4-0-6-2-9-9-0-1-0-2" />
+    <path
+       style="fill:none;stroke:#000000;stroke-width:0.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+       d="m 171.75371,198.79078 0.0174,1.89941"
+       id="path13485-7-2-4-0-6-2-9-9-0-1-0-2-3" />
+    <path
+       style="fill:none;stroke:#000000;stroke-width:0.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+       d="m 177.50477,198.79078 0.0174,1.89941"
+       id="path13485-7-2-4-0-6-2-9-9-0-1-0-2-5" />
+    <path
+       style="fill:none;stroke:#000000;stroke-width:0.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+       d="m 159.96268,198.79078 0.0174,1.89941"
+       id="path13485-7-2-4-0-6-2-9-9-0-1-0-2-1" />
+    <path
+       style="fill:none;stroke:#000000;stroke-width:0.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+       d="m 182.50529,198.79078 0.0174,1.89941"
+       id="path13485-7-2-4-0-6-2-9-9-0-1-0-2-7" />
+    <path
+       style="fill:none;stroke:#000000;stroke-width:0.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+       d="m 187.13781,198.66187 0.0174,1.89941"
+       id="path13485-7-2-4-0-6-2-9-9-0-1-0-2-43" />
+    <path
+       style="fill:none;stroke:#000000;stroke-width:0.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+       d="m 154.55117,198.79078 0.0174,1.89941"
+       id="path13485-7-2-4-0-6-2-9-9-0-1-0-2-4" />
+    <path
+       style="fill:none;stroke:#000000;stroke-width:0.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+       d="m 147.8805,198.79078 0.0174,1.89941"
+       id="path13485-7-2-4-0-6-2-9-9-0-1-0-2-9" />
+    <path
+       style="fill:none;stroke:#000000;stroke-width:0.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+       d="m 142.08155,224.4165 0.0174,1.89941"
+       id="path13485-7-2-4-0-6-2-9-9-0-1-0-28" />
+    <path
+       style="fill:none;stroke:#000000;stroke-width:0.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+       d="m 165.17343,224.4165 0.0174,1.89941"
+       id="path13485-7-2-4-0-6-2-9-9-0-1-0-2-8" />
+    <path
+       style="fill:none;stroke:#000000;stroke-width:0.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+       d="m 171.1212,224.4165 0.0174,1.89941"
+       id="path13485-7-2-4-0-6-2-9-9-0-1-0-2-3-9" />
+    <path
+       style="fill:none;stroke:#000000;stroke-width:0.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+       d="m 176.87226,224.4165 0.0174,1.89941"
+       id="path13485-7-2-4-0-6-2-9-9-0-1-0-2-5-2" />
+    <path
+       style="fill:none;stroke:#000000;stroke-width:0.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+       d="m 159.33017,224.4165 0.0174,1.89941"
+       id="path13485-7-2-4-0-6-2-9-9-0-1-0-2-1-8" />
+    <path
+       style="fill:none;stroke:#000000;stroke-width:0.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+       d="m 181.87278,224.4165 0.0174,1.89941"
+       id="path13485-7-2-4-0-6-2-9-9-0-1-0-2-7-8" />
+    <path
+       style="fill:none;stroke:#000000;stroke-width:0.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+       d="m 186.5053,224.28759 0.0174,1.89941"
+       id="path13485-7-2-4-0-6-2-9-9-0-1-0-2-43-8" />
+    <path
+       style="fill:none;stroke:#000000;stroke-width:0.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+       d="m 153.91866,224.4165 0.0174,1.89941"
+       id="path13485-7-2-4-0-6-2-9-9-0-1-0-2-4-6" />
+    <path
+       style="fill:none;stroke:#000000;stroke-width:0.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+       d="m 147.24799,224.4165 0.0174,1.89941"
+       id="path13485-7-2-4-0-6-2-9-9-0-1-0-2-9-8" />
+    <text
+       xml:space="preserve"
+       style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:3.52777px;line-height:1.25;font-family:sans-serif;-inkscape-font-specification:'sans-serif, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;text-align:center;text-anchor:middle;stroke-width:0.264583"
+       x="164.87369"
+       y="212.85904"
+       id="text44440"><tspan
+         sodipodi:role="line"
+         id="tspan31356"
+         x="164.87369"
+         y="212.85904">J1939/RP1226 Male to </tspan><tspan
+         sodipodi:role="line"
+         id="tspan31358"
+         x="164.87369"
+         y="217.26875">Open Pigtail Cable</tspan></text>
+    <rect
+       style="fill:none;stroke:#0000a1;stroke-width:0.5;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+       id="rect30413-6-2"
+       width="58.449863"
+       height="23.597399"
+       x="77.345062"
+       y="59.835659" />
+    <text
+       xml:space="preserve"
+       style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:2.11667px;line-height:1.25;font-family:sans-serif;-inkscape-font-specification:'sans-serif, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;stroke-width:0.264583"
+       x="104.66151"
+       y="81.58873"
+       id="text185476-4-5"><tspan
+         sodipodi:role="line"
+         id="tspan185474-1-8"
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:2.11667px;font-family:sans-serif;-inkscape-font-specification:'sans-serif, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;stroke-width:0.264583"
+         x="104.66151"
+         y="81.58873">12V</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:2.11667px;line-height:1.25;font-family:sans-serif;-inkscape-font-specification:'sans-serif, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;stroke-width:0.264583"
+       x="110.41917"
+       y="81.600647"
+       id="text194208-2-6"><tspan
+         sodipodi:role="line"
+         id="tspan194206-6-2"
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:2.11667px;font-family:sans-serif;-inkscape-font-specification:'sans-serif, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;stroke-width:0.264583"
+         x="110.41917"
+         y="81.600647">GND</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:2.11667px;line-height:1.25;font-family:sans-serif;-inkscape-font-specification:'sans-serif, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;stroke-width:0.264583"
+       x="93.66748"
+       y="79.442749"
+       id="text199536-1-8"><tspan
+         sodipodi:role="line"
+         id="tspan213819-4-4"
+         x="93.66748"
+         y="79.442749">CAN</tspan><tspan
+         sodipodi:role="line"
+         id="tspan213821-6-7"
+         x="93.66748"
+         y="82.088585"> HI</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:2.11667px;line-height:1.25;font-family:sans-serif;-inkscape-font-specification:'sans-serif, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;stroke-width:0.264583"
+       x="98.830597"
+       y="79.461227"
+       id="text207303-9-2"><tspan
+         sodipodi:role="line"
+         id="tspan213797-4-4"
+         x="98.830597"
+         y="79.461227">CAN</tspan><tspan
+         sodipodi:role="line"
+         id="tspan213799-2-0"
+         x="98.830597"
+         y="82.107063"> LO</tspan></text>
+    <path
+       style="fill:none;stroke:#000000;stroke-width:0.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+       d="m 84.13319,57.93625 0.0174,1.89941"
+       id="path13485-7-2-4-0-6-2-9-9-0-1-0-6" />
+    <path
+       style="fill:none;stroke:#000000;stroke-width:0.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+       d="m 107.22507,57.93625 0.0174,1.89941"
+       id="path13485-7-2-4-0-6-2-9-9-0-1-0-2-2" />
+    <path
+       style="fill:none;stroke:#000000;stroke-width:0.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+       d="m 113.17284,57.93625 0.0174,1.89941"
+       id="path13485-7-2-4-0-6-2-9-9-0-1-0-2-3-99" />
+    <path
+       style="fill:none;stroke:#000000;stroke-width:0.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+       d="m 118.9239,57.93625 0.0174,1.89941"
+       id="path13485-7-2-4-0-6-2-9-9-0-1-0-2-5-0" />
+    <path
+       style="fill:none;stroke:#000000;stroke-width:0.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+       d="m 101.38181,57.93625 0.0174,1.89941"
+       id="path13485-7-2-4-0-6-2-9-9-0-1-0-2-1-81" />
+    <path
+       style="fill:none;stroke:#000000;stroke-width:0.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+       d="m 123.92442,57.93625 0.0174,1.89941"
+       id="path13485-7-2-4-0-6-2-9-9-0-1-0-2-7-3" />
+    <path
+       style="fill:none;stroke:#000000;stroke-width:0.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+       d="m 128.55694,57.80734 0.0174,1.89941"
+       id="path13485-7-2-4-0-6-2-9-9-0-1-0-2-43-1" />
+    <path
+       style="fill:none;stroke:#000000;stroke-width:0.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+       d="m 95.9703,57.93625 0.0174,1.89941"
+       id="path13485-7-2-4-0-6-2-9-9-0-1-0-2-4-1" />
+    <path
+       style="fill:none;stroke:#000000;stroke-width:0.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+       d="m 89.29963,57.93625 0.0174,1.89941"
+       id="path13485-7-2-4-0-6-2-9-9-0-1-0-2-9-0" />
+    <path
+       style="fill:none;stroke:#000000;stroke-width:0.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+       d="m 83.50068,83.56197 0.0174,1.89941"
+       id="path13485-7-2-4-0-6-2-9-9-0-1-0-28-3" />
+    <path
+       style="fill:none;stroke:#000000;stroke-width:0.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+       d="m 106.59256,83.56197 0.0174,1.89941"
+       id="path13485-7-2-4-0-6-2-9-9-0-1-0-2-8-4" />
+    <path
+       style="fill:none;stroke:#000000;stroke-width:0.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+       d="m 112.54033,83.56197 0.0174,1.89941"
+       id="path13485-7-2-4-0-6-2-9-9-0-1-0-2-3-9-0" />
+    <path
+       style="fill:none;stroke:#000000;stroke-width:0.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+       d="m 118.29139,83.56197 0.0174,1.89941"
+       id="path13485-7-2-4-0-6-2-9-9-0-1-0-2-5-2-3" />
+    <path
+       style="fill:none;stroke:#000000;stroke-width:0.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+       d="m 100.7493,83.56197 0.0174,1.89941"
+       id="path13485-7-2-4-0-6-2-9-9-0-1-0-2-1-8-9" />
+    <path
+       style="fill:none;stroke:#000000;stroke-width:0.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+       d="m 123.29191,83.56197 0.0174,1.89941"
+       id="path13485-7-2-4-0-6-2-9-9-0-1-0-2-7-8-1" />
+    <path
+       style="fill:none;stroke:#000000;stroke-width:0.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+       d="m 127.92443,83.43306 0.0174,1.89941"
+       id="path13485-7-2-4-0-6-2-9-9-0-1-0-2-43-8-9" />
+    <path
+       style="fill:none;stroke:#000000;stroke-width:0.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+       d="m 95.33779,83.56197 0.0174,1.89941"
+       id="path13485-7-2-4-0-6-2-9-9-0-1-0-2-4-6-6" />
+    <path
+       style="fill:none;stroke:#000000;stroke-width:0.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+       d="m 88.66712,83.56197 0.0174,1.89941"
+       id="path13485-7-2-4-0-6-2-9-9-0-1-0-2-9-8-9" />
+    <text
+       xml:space="preserve"
+       style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:3.52778px;line-height:1.25;font-family:sans-serif;-inkscape-font-specification:'sans-serif, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;text-align:center;text-anchor:middle;stroke-width:0.264583"
+       x="106.18077"
+       y="66.183754"
+       id="text44440-3"><tspan
+         sodipodi:role="line"
+         id="tspan1329"
+         x="106.18077"
+         y="66.183754">J1939 Male/Female Pass </tspan><tspan
+         sodipodi:role="line"
+         id="tspan1331"
+         x="106.18077"
+         y="70.593475">through or RP1226 Female </tspan><tspan
+         sodipodi:role="line"
+         id="tspan1333"
+         x="106.18077"
+         y="75.003204">to Open Pigtail Cable</tspan></text>
     <path
        style="fill:none;stroke:#ff0000;stroke-width:0.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-start:url(#marker93243)"
        d="m 140.69624,93.969989 h 26.18949 l -1.07979,104.820971 v 0 0"
@@ -1817,6 +1805,20 @@
        height="13.318566"
        x="42.928493"
        y="206.43626" />
+    <rect
+       style="fill:none;stroke:#000080;stroke-width:0.5;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;stop-color:#000000"
+       id="rect88637-7"
+       width="11.340804"
+       height="7.5528836"
+       x="42.783348"
+       y="182.11885" />
+    <rect
+       style="fill:none;stroke:#000080;stroke-width:0.459531;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;stop-color:#000000"
+       id="rect88637-3"
+       width="21.059742"
+       height="13.359035"
+       x="94.891861"
+       y="224.4843" />
     <text
        xml:space="preserve"
        style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:2.82222px;line-height:1.25;font-family:sans-serif;-inkscape-font-specification:'sans-serif, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;stroke-width:0.264583"
@@ -1835,7 +1837,7 @@
          id="tspan90073">SD Card</tspan></text>
     <path
        style="fill:none;stroke:#000000;stroke-width:0.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
-       d="m 98.40539,193.51753 v 18.28446 h -30.4689"
+       d="m 90.518741,193.49956 v 18.31992 H 68.124096"
        id="path98586" />
     <path
        style="fill:none;stroke:#3d8c17;stroke-width:0.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
@@ -1876,5 +1878,82 @@
        id="path131809-0"
        style="fill:none;stroke:#000000;stroke-width:0.334096;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
        d="m 106.54554,52.797848 0.0995,-4.62737 2.31583,0.0498 -3.88779,-4.11838 -4.08383,3.947 2.24246,0.0482 -0.0995,4.62736 z" />
+    <path
+       style="fill:none;stroke:#000000;stroke-width:0.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;stroke-miterlimit:4;stroke-dasharray:none"
+       d="m 105.55598,193.51735 v 30.53707 h -0.13206"
+       id="path1282" />
+    <text
+       xml:space="preserve"
+       style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:2.82222px;line-height:1.25;font-family:sans-serif;-inkscape-font-specification:'sans-serif, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.264583"
+       x="99.837669"
+       y="230.46031"
+       id="text8411"><tspan
+         sodipodi:role="line"
+         id="tspan8409"
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:2.82222px;font-family:sans-serif;-inkscape-font-specification:'sans-serif, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;stroke-width:0.264583"
+         x="99.837669"
+         y="230.46031">Ethernet</tspan><tspan
+         sodipodi:role="line"
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:2.82222px;font-family:sans-serif;-inkscape-font-specification:'sans-serif, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;stroke-width:0.264583"
+         x="99.837669"
+         y="233.98808"
+         id="tspan8413">RJ45</tspan></text>
+    <path
+       style="fill:none;stroke:#411616;stroke-width:0.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+       d="m 80.319919,156.00215 h -4.908706 v 31.41094 h -6.137529 c 0.55902,0.0532 1.169055,0.008 1.742391,0"
+       id="path1281"
+       sodipodi:nodetypes="ccccc" />
+    <g
+       id="g3654"
+       transform="translate(6.879167,1.0583333)">
+      <path
+         style="fill:none;stroke:#471616;stroke-width:0.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+         d="m 52.18728,186.65194 0.816267,-2.27908 1.43367,3.33057 -0.141718,0.10974"
+         id="path2044"
+         sodipodi:nodetypes="cccc" />
+      <path
+         style="fill:none;stroke:#471616;stroke-width:0.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+         d="m 54.529,187.71164 1.394517,-3.23961 1.43367,3.33057 -0.141718,0.10974"
+         id="path2044-2" />
+      <path
+         style="fill:none;stroke:#471616;stroke-width:0.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+         d="m 57.377955,187.89522 1.394517,-3.23961 1.43367,3.33057 -0.141718,0.10974"
+         id="path2044-8" />
+      <path
+         style="fill:none;stroke:#471616;stroke-width:0.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+         d="m 60.21037,187.90353 1.394517,-3.2396 0.784239,1.89596"
+         id="path2044-4"
+         sodipodi:nodetypes="ccc" />
+    </g>
+    <path
+       style="fill:none;stroke:#471616;stroke-width:0.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;stroke-miterlimit:4;stroke-dasharray:none"
+       d="m 59.066445,187.71027 h -4.717918 v -0.0827"
+       id="path4581" />
+    <text
+       xml:space="preserve"
+       style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:2.82222px;line-height:1.25;font-family:sans-serif;-inkscape-font-specification:'sans-serif, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.264583"
+       x="45.760185"
+       y="186.93504"
+       id="text9750"><tspan
+         sodipodi:role="line"
+         id="tspan9748"
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:2.82222px;font-family:sans-serif;-inkscape-font-specification:'sans-serif, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;stroke-width:0.264583"
+         x="45.760185"
+         y="186.93504">LED</tspan></text>
+    <path
+       style="fill:none;stroke:#000000;stroke-width:0.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;stroke-miterlimit:4;stroke-dasharray:none;marker-end:url(#marker93243)"
+       d="m 54.12415,184.06363 h 3.787288 l 0,-21.47236"
+       id="path33049" />
+    <text
+       xml:space="preserve"
+       style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:2.11667px;line-height:1.25;font-family:sans-serif;-inkscape-font-specification:'sans-serif, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.264583"
+       x="61.056328"
+       y="192.15479"
+       id="text37134"><tspan
+         sodipodi:role="line"
+         id="tspan37132"
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:2.11666667px;font-family:sans-serif;-inkscape-font-specification:'sans-serif, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;stroke-width:0.264583"
+         x="61.056328"
+         y="192.15479">1 kOhm</tspan></text>
   </g>
 </svg>

@@ -1,5 +1,12 @@
 The hardware Bill Of Materials for the reference hardware that was used to build
-and test the ELDSentry firmware code.
+and test the ELDSentry firmware code. There are 2 builds:
+
+(1) Prototype with J1939 connectors
+
+(2) Prototype with RP1226 connectors and Ethernet Kit for Teensy 4.1
+
+--
+(1) Prototype with J1939 connectors
 
 ---+-----------------+----------+-----------+-----------------------------------
 No.| Item            | Quantity | Unit Cost | More Info.
@@ -41,3 +48,50 @@ Total (Not inclusive of hook-up wires, zip ties, etc.):     $118.09   (Rounded
 up: $120)
 
 NOTE: Prices As of May 5, 2026
+
+--
+(2) Prototype with RP1226 connectors and Ethernet Kit for Teensy 4.1
+
+---+-----------------+----------+-----------+-----------------------------------
+No.| Item            | Quantity | Unit Cost | More Info.
+---+-----------------+----------+-----------+-----------------------------------
+1  | Teensy 4.1      | 1        | $31.50    | https://www.sparkfun.com/
+   | Microcontroller |          |           | teensy-4-1.html
+---+-----------------+----------+-----------+-----------------------------------
+2  | Ethernet Kit    | 1        | $9.95     | https://www.sparkfun.com/
+   | for Teensy 4.1  |          |           | ethernet-kit-for-teensy-4-1.html
+---+-----------------+----------+-----------+-----------------------------------
+3  | CAN Transceiver | 2        | $3.95     | https://www.adafruit.com/product/
+   | TJA1051T/3      |          |           | 5708
+---+-----------------+----------+-----------+-----------------------------------
+4  | Adafruit        | 1        | $12.50    | https://www.adafruit.com/product/
+   | Perma-Proto     |          |           | 571
+   | Half-sized      |          |           |
+   | Breadboard PCB  |          |           |
+   | (3 Pack)        |          |           |
+---+-----------------+----------+-----------+-----------------------------------
+5  | 14pin Male      | 1        | $22.66    | https://www.amazon.com/
+   | RP1226 to Open  |          |           | WISDOMHOOD-14pin-RP1226-Pigtail-
+   | End Pigtail     |          |           | Cable/dp/B0D669TT86
+   | Cable 1ft/30cm  |          |           |
+---+-----------------+----------+-----------+-----------------------------------
+6  | Female 14pin    | 1        | $22.66    | https://www.amazon.com/
+   | RP1226 Pigtail  |          |           | WISDOMHOOD-14pin-RP1226-Pigtail-
+   | Cable 1ft/30cm  |          |           | Cable/dp/B0D666LLSB
+---+-----------------+----------+-----------+-----------------------------------
+7  | DC-DC BUCK-MODE | 1        | $3.12     | https://www.digikey.com/en/
+   | POWER MODULE    |          |           | products/detail/dfrobot/DFR0571/
+   | 8-2             |          |           | 9559261
+---+-----------------+----------+-----------+-----------------------------------
+8  | GIGASTONE 64GB  | 1        | $30.00    | https://www.amazon.com/dp/
+   | Micro SD Card   |          |           | B07YWWDJX4
+   | 5-Pack          |          |           |
+---+-----------------+----------+-----------+-----------------------------------
+9  | Terminal blocks | 1        | $3.00     | https://www.amazon.com/Molence-
+   |                 |          |           | Terminal-Connector-Terminals-26-
+   |                 |          |           | 18AWG/dp/B09F6TC7RP
+---+-----------------+----------+-----------+-----------------------------------
+Total (Not inclusive of hook-up wires, LED, resistor, zip ties, etc.) :
+  $143.29   (Rounded up: $145)
+
+(Note: Prices As of November, 2026)

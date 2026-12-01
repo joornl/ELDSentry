@@ -1,0 +1,26 @@
+Version: 20261201.00
+  - Added support for Ethernet/RJ45 port via "Ethernet Kit for Teensy 4.1".
+    When ELDSentry is supplied power, if it detects link activity on Ethernet
+    port, it starts a web server (Note: Normal ELDSentry operation is 
+    suspended until ELDSentry is power-cycled and link activity is NOT seen
+    on the Ethernet port). Log files containing CAN messages can be downloaded
+    by simply pointing a web browser at: http://192.168.0.100/files-list
+
+    The microSD card can be formatted by issuing a command like:
+      curl "http://192.168.0.100/sdcard-format"
+    
+    Note: There are no confirmations or any such. It is the equivalent of 
+    "rm -rf". So, BE CAREFUL! You have been warned.
+
+  - The polling order of the 2 CAN interfaces have been changed. Now CAN 
+    interfaces are polled sequentially. This is to avoid loss of CAN messages 
+    sent from the ELD (or other device) to the truck CAN
+
+  - An LED is added to Pin #9 of the Teensy. Code to support it has been added.
+    This is to support the 3-D printed case and revised layout of the 
+    electronics. For sample 3-D printed cases see: 
+      https://eldsentry.ornl.gov/gallery
+
+  - Each time ELDSentry blocks a CAN message being sent from ELD side to the 
+    truck CAN bus, it will be logged in the file: blocked.log
+

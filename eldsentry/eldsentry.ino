@@ -44,19 +44,22 @@
  *                                                                             *
  *  The setup that this code runs on comprises of the following components:    *
  *    1. Teensy 4.1                                                            *
- *    2. Waveshare or Adafruit CAN Bus transceiver                             *
+ *    2. Waveshare or Adafruit CAN Bus transceiver (2 nos)                     *
  *    3. 12 volt to 5 volt DC converter (Buck or Linear)                       *
- *    4. Breadboard                                                            *
- *    5. Male and Female J1939 Pigtails                                        *
+ *    4. Breadboard (or permaboards)                                           *
+ *    5. Male and Female J1939 (or RP1226)  Pigtails                           *
+ *    6. microSD memory card                                                   *
+ *    7. Ethernet Kit for Teensy 4.1                                           *
+ *    8. LED and 1000 ohm resistor                                             *
  *                                                                             *
- * For more information, see: https://eldsentry.ornl.gov
+ * For more information, see: https://eldsentry.ornl.gov                       *
  *******************************************************************************/
 #include <FlexCAN_T4.h>
 #include <SD.h>
 #include <math.h>
 #include <QNEthernet.h>
 
-#define VERSION         "20261110.00"
+#define VERSION         "20261201.00"
 #define FILE_MSG_MAX    500000
 
 #define COUNTER_FILE    "counter.txt"
@@ -476,25 +479,24 @@ loop()
             }
             else
             {
-                if (Serial)
-                {
-                    memset(line, '\0', sizeof(line));
-                    snprintf((char *) line, CAN_MSG_MAX_LEN, 
-                             "%08lX#%02X%02X%02X%02X%02X%02X%02X%02X BLOCKED!\r\n",
-                             msg.id,
-                             msg.buf[0],
-                             msg.buf[1],
-                             msg.buf[2],
-                             msg.buf[3],
-                             msg.buf[4],
-                             msg.buf[5],
-                             msg.buf[6],
-                             msg.buf[7]);
-                    if (Serial) Serial.println((char *) line);
+                memset(line, '\0', sizeof(line));
+                snprintf((char *) line, CAN_MSG_MAX_LEN, 
+                         "%08lX#%02X%02X%02X%02X%02X%02X%02X%02X BLOCKED!\r\n",
+                         msg.id,
+                         msg.buf[0],
+                         msg.buf[1],
+                         msg.buf[2],
+                         msg.buf[3],
+                         msg.buf[4],
+                         msg.buf[5],
+                         msg.buf[6],
+                         msg.buf[7]);
 
-                    /* Log the blocked message */
-                    logBlockedMsg(linebuf, strlen(linebuf));
-                }
+                /* Write to serial console, if available */
+                if (Serial) Serial.println((char *) line);
+
+                /* Log the blocked message */
+                logBlockedMsg((const char *) line, strlen((const char *) line));
             }
         }
 
@@ -776,7 +778,7 @@ isPassMsg(CAN_message_t * msg_ptr)
                  */
                 if (eld_src_add == 254)
                 {
-                    eld_src_add = msg_ptr->id & 0x000000FF;
+                    eld_src_add = msg_ptr->id & 0xFF;
                     Serial.print("eld_src_add: ");
                     Serial.println(eld_src_add);
                 }
@@ -787,7 +789,7 @@ isPassMsg(CAN_message_t * msg_ptr)
                      * the ELD is trying to claim. If matches what is stored
                      * in eld_src_add, then we'll allow it to pass.
                      */
-                    if ((msg_ptr->id & 0x000000FF) == eld_src_add)
+                    if ((msg_ptr->id & 0xFF) == eld_src_add)
                     {
                         return true;
                     }
@@ -796,9 +798,19 @@ isPassMsg(CAN_message_t * msg_ptr)
                         /* Why would the ELD be trying to claim another 
                          * address?? Drop this message for now, until we 
                          * understand the reason for this message.
+                         *
+                         * Log the event.
                          */
-                        Serial.print((msg_ptr->id & 0x000000FF), HEX);
-                        Serial.println(": Questionable source address claim");
+                        memset(line, '\0', sizeof(line));
+                        snprintf((char *) line, CAN_MSG_MAX_LEN, 
+                                 "%02X: Questionable source address claim\r\n",
+                                 (uint8_t) (msg_ptr->id & 0xFF));
+
+                        if (Serial) Serial.print((char *) line);
+
+                        /* Log to blocked file */
+                        logBlockedMsg((const char *) line, strlen((const char *) line));
+
                         return false;
                     }
                 }
@@ -820,8 +832,16 @@ isPassMsg(CAN_message_t * msg_ptr)
                 }
                 else
                 {
-                    Serial.print(eld_src_add, HEX);
-                    Serial.println(": address in privileged range");
+                    memset(line, '\0', sizeof(line));
+                    snprintf((char *) line, CAN_MSG_MAX_LEN, 
+                             "%02X: address in privileged range\r\n",
+                             eld_src_add);
+
+                    if (Serial) Serial.print((char *) line);
+
+                    /* Log to blocked file */
+                    logBlockedMsg((const char *) line, strlen((const char *) line));
+
                     return false;
                 }
             }
@@ -1068,6 +1088,10 @@ getCommand(const char * s)
             rv = command::XFER_FILE;
         }
         else if (strstr(s, " /version.txt") != NULL)
+        {
+            rv = command::XFER_FILE;
+        }
+        else if (strstr(s, " /blocked.log") != NULL)
         {
             rv = command::XFER_FILE;
         }

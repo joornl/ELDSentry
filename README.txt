@@ -27,7 +27,7 @@ The following files are included:
 (1) eldsentry.ino
       ELDSentry firmware source code
 
-(2) eldsentry.svg
+(2) wiring-diagram.svg
       Wiring diagram for hardware used to build/test ELDSentry
 
 (3) hardware-BoM.txt
@@ -36,7 +36,10 @@ The following files are included:
 (4) README.txt
       This file
 
-(5) LICENSE
+(5) changelog.txt
+      Log of changes by version
+
+(6) LICENSE
       License file
 
 
